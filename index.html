@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quran Journey</title>
+<meta name="description" content="Read the whole Quran 30 ayahs a day, with recitation, tajweed practice, English and Malayalam meaning, streaks and rewards.">
+<meta name="theme-color" content="#0b0710">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TODAY -->
+<section class="view" id="v-today">
+  <div class="hero">
+    <div class="wrap">
+      <div class="top">
+        <div><div class="greet" id="greet">Assalamu alaikum</div><h1 id="heroTitle">Your Quran journey</h1></div>
+        <div class="greet" id="dateLine"></div>
+      </div>
+      <svg class="garden" id="garden" viewBox="0 0 400 210" role="img" aria-label="Your tree grows with your streak"></svg>
+    </div>
+  </div>
+  <div class="stats"><div><b class="g" id="sStreak">0</b><span data-t="streak">day streak</span></div><div><b id="sNoor">0</b><span data-t="noor">Noor points</span></div><div><b id="sToday">0/3</b><span data-t="todayq">today's quests</span></div></div>
+  <div class="lvl"><div class="wrap"><div class="bar"><i id="lvlBar" style="width:0"></i></div><p><span id="lvlName"></span><span id="lvlNext"></span></p></div></div>
+  <div class="wrap">
+    <div id="planCard"></div>
+    <div id="nudge"></div>
+    <h2 data-t="quests">Today's quests</h2>
+    <div class="quests" id="quests"></div>
+    <h2 data-t="near">Allah is always near</h2>
+    <div class="card near" id="nearCard"></div>
+    <h2 data-t="benefit">Why we read</h2>
+    <div class="card hadith" id="hadithCard"></div>
+    <div class="row" style="margin-bottom:24px"><button class="btn ghost sm" id="nextHadith" data-t="another">Another reminder</button><button class="btn ghost sm" id="shareToday" data-t="sharecopy">Share</button></div>
+  </div>
+</section>
+
+<!-- READ -->
+<section class="view" id="v-read">
+  <div class="rbar"><div class="wrap">
+    <button class="btn sm" id="pickSurah">Al-Fatiha</button>
+    <div class="seg" id="trSeg"><button data-v="en">EN</button><button data-v="ml">മല</button><button data-v="both" data-t="both">Both</button><button data-v="ar">عربي</button></div>
+    <div class="seg"><button id="tjToggle" aria-label="Tajweed colours">Tajweed</button><button id="fsMinus" aria-label="Smaller text">A−</button><button id="fsPlus" aria-label="Larger text">A+</button></div>
+  </div></div>
+  <div class="wrap">
+    <div id="sessBox"></div>
+    <div id="reader"><p class="mute" style="padding:30px 0">Loading the Quran…</p></div>
+  </div>
+</section>
+
+<!-- HIFZ -->
+<section class="view" id="v-hifz">
+  <div class="wrap">
+    <h2 data-t="hifzT">Memorise</h2>
+    <div class="card hadith"><p id="hifzVerse"></p><div class="ref">Quran 54:17</div></div>
+    <div id="hifzPractice"></div>
+    <h2 data-t="addh">Start memorising</h2>
+    <div class="row" id="hifzQuick"></div>
+    <p class="mute small" data-t="addhint">Or tap “Memorise” on any ayah while reading.</p>
+    <h2 data-t="myhifz">My memorisation</h2>
+    <div class="hlist" id="hifzList"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="view" id="v-journey">
+  <div class="wrap">
+    <h2 data-t="journeyT">My Quran journey</h2>
+    <div class="big" id="bigStats"></div>
+    <h2 data-t="last12">Last 12 weeks</h2>
+    <div class="card"><div class="heat" id="heat"></div><p class="mute small" style="margin:8px 0 0" data-t="heatkey">Light: 1 session · Violet: 2 · Gold: daily target met</p></div>
+    <h2 data-t="khatam">Khatam progress by Juz</h2>
+    <div class="card"><div class="juz" id="juz"></div></div>
+    <h2 data-t="badgesT">Rewards</h2>
+    <div class="badges" id="badges"></div>
+    <h2 data-t="tjlogT">Tajweed practice</h2>
+    <div id="tjlog"></div>
+    <h2 data-t="reflT">Reflections</h2>
+    <div class="row"><button class="btn sm" id="newRefl" data-t="writeRefl">Write a reflection</button><button class="btn ghost sm" id="shareJourney" data-t="sharej">Share my journey</button></div>
+    <div id="journal" style="margin-bottom:30px"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="v-prefs">
+  <div class="wrap">
+    <h2 data-t="prefsT">Settings</h2>
+    <div class="card">
+      <label for="pName" data-t="yourname">Your name</label>
+      <input type="text" id="pName" autocomplete="off">
+      <label for="pLang" data-t="uilang">App language</label>
+      <select id="pLang"><option value="en">English</option><option value="ml">മലയാളം (Malayalam)</option></select>
+      <label for="pTr" data-t="meaning">Meaning shown with the Arabic</label>
+      <select id="pTr"><option value="en">English</option><option value="ml">മലയാളം</option><option value="both">English + മലയാളം</option><option value="ar">Arabic only</option></select>
+      <label for="pDaily" data-t="dailyT">Daily target (ayahs)</label>
+      <select id="pDaily"><option>10</option><option>15</option><option>20</option><option>30</option><option>40</option><option>50</option><option>70</option><option>100</option><option>210</option></select>
+      <p class="small mute" id="dailyNote"></p>
+      <label for="pRec" data-t="reciter">Reciter</label>
+      <select id="pRec"></select>
+      <label for="pSpeed" data-t="speed">Recitation speed</label>
+      <select id="pSpeed"><option value="0.75">0.75× (slow, for learning)</option><option value="1">1×</option><option value="1.25">1.25×</option></select>
+    </div>
+    <h2 data-t="remT">Daily reminders</h2>
+    <div class="card">
+      <label for="tM" data-t="tm">Morning (after Fajr)</label><input type="time" id="tM">
+      <label for="tE" data-t="te">After Maghrib</label><input type="time" id="tE">
+      <label for="tN" data-t="tn">Before sleep</label><input type="time" id="tN">
+      <div class="row" style="margin-top:14px"><button class="btn gold" id="icsBtn" data-t="addcal">Add reminders to my calendar</button><button class="btn ghost sm" id="notifBtn" data-t="notif">Turn on notifications</button></div>
+      <p class="small mute" id="remNote" data-t="remHow">The calendar reminders are the most reliable: they ring at your times every day, even when the app is closed.</p>
+    </div>
+    <h2 data-t="installT">Install on your phone</h2>
+    <div class="card small">
+      <p style="margin-top:0" data-t="installA"><b>Android (Chrome):</b> menu ⋮ → “Add to Home screen” / “Install app”.</p>
+      <p data-t="installI"><b>iPhone (Safari):</b> Share button → “Add to Home Screen”.</p>
+      <button class="btn sm" id="installBtn" hidden data-t="installNow">Install now</button>
+    </div>
+    <h2 data-t="srcT">Trusted sources</h2>
+    <div class="card src">
+      <ul style="padding-inline-start:18px;margin:0">
+        <li><b>Arabic text:</b> Uthmani script, Tanzil Project (tanzil.net), checked against the Madinah Mushaf. Tajweed colours from the AlQuran Cloud tajweed edition.</li>
+        <li><b>English meaning:</b> Saheeh International.</li>
+        <li><b>Malayalam meaning:</b> Cheriyamundam Abdul Hameed &amp; Kunhi Mohammed Parappoor.</li>
+        <li><b>Recitation:</b> verse-by-verse audio from the Islamic Network CDN (Alafasy, Husary, Minshawi, Abdul Basit, Maher Al-Muaiqly).</li>
+        <li><b>Hadith:</b> Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud and Jami at-Tirmidhi (numbering as on sunnah.com).</li>
+      </ul>
+      <p class="small mute">A translation gives the meaning; the Quran itself is the Arabic. The tajweed space helps you practise — a qualified teacher is still the best way to perfect your recitation.</p>
+    </div>
+    <h2 data-t="dataT">Your data</h2>
+    <div class="card">
+      <p class="small mute" style="margin-top:0" data-t="dataNote">Your progress is saved on this phone. Make a backup now and then, and restore it on a new phone.</p>
+      <div class="row"><button class="btn sm" id="expBtn" data-t="backup">Download backup</button><label class="btn ghost sm" style="display:inline-flex;align-items:center;margin:0" for="impFile" data-t="restore">Restore backup</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="resetBtn" data-t="reset">Reset all progress</button></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+</section>
+
+<div class="player" id="player"><div class="in">
+  <button class="btn sm" id="plPlay" aria-label="Play or pause">❚❚</button>
+  <b id="plTitle"></b>
+  <button class="btn ghost sm" id="plNext" aria-label="Next ayah">⏭</button>
+  <button class="btn ghost sm" id="plStop" aria-label="Stop">■</button>
+</div></div>
+
+<nav class="tabs" id="tabs">
+  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 1 0 9 9 6 6 0 0 1-9-9z"/></svg><span data-t="tToday">Today</span></a>
+  <a href="#read" data-v="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/></svg><span data-t="tRead">Read</span></a>
+  <a href="#hifz" data-v="hifz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span data-t="tHifz">Memorise</span></a>
+  <a href="#journey" data-v="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tJourney">Journey</span></a>
+  <a href="#prefs" data-v="prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span data-t="tPrefs">Settings</span></a>
+</nav>
+
+<div class="sheet" id="surahSheet"><div class="in">
+  <button class="shut" data-close aria-label="Close">×</button>
+  <h3 data-t="chooseS">Choose a surah</h3>
+  <input type="search" id="sSearch" placeholder="Search by name or number" aria-label="Search surah">
+  <div class="slist" id="sList"></div>
+</div></div>
+
+<div class="sheet" id="reflSheet"><div class="in">
+  <button class="shut" data-close aria-label="Close">×</button>
+  <h3 data-t="reflQ">Reflect</h3>
+  <p id="reflPrompt" class="mute"></p>
+  <div id="reflAyah"></div>
+  <label for="reflText" data-t="yourrefl">Your reflection</label>
+  <textarea id="reflText"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="reflSave" data-t="save">Save (+5 Noor)</button><button class="btn ghost" id="reflSkip" data-t="later">Later</button></div>
+</div></div>
+
+<div class="sheet" id="tjSheet"><div class="in">
+  <button class="shut" data-close aria-label="Close">×</button>
+  <h3 id="tjTitle">Tajweed practice</h3>
+  <div class="ar tjbig" id="tjText"></div>
+  <div class="legend" id="tjLegend" style="margin-top:8px"></div>
+  <div class="step" data-t="st1">1 · Listen to the reciter</div>
+  <div class="row"><button class="btn" id="tjListen" data-t="listen">Listen</button><button class="btn ghost sm" id="tjSlow" data-t="slow">Listen slowly</button><button class="btn ghost sm" id="tjLoop" data-t="loop3">Repeat ×3</button></div>
+  <div class="step" data-t="st2">2 · Record yourself</div>
+  <div class="row"><button class="btn rec" id="tjRec" data-t="record">Record</button><button class="btn ghost sm" id="tjMine" disabled data-t="mine">Play mine</button><button class="btn ghost sm" id="tjCompare" disabled data-t="compare">Reciter, then me</button></div>
+  <p class="small mute" id="tjRecNote"></p>
+  <div id="tjWordBox">
+    <div class="step" data-t="st3">3 · Word check</div>
+    <p class="small mute" style="margin:0" data-t="wcHow">Recite aloud and the app listens for each word. It checks the words, not the tajweed rules.</p>
+    <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="tjWords" data-t="checkWords">Check my words</button></div>
+    <div class="words" id="tjWordOut"></div>
+  </div>
+  <div class="step" data-t="st4">4 · Check your tajweed</div>
+  <p class="small mute" style="margin:0" data-t="ckHow">Compare your recording with the reciter, then tick each rule you applied correctly.</p>
+  <div id="tjChecks"></div>
+  <div class="row" style="margin-top:14px"><button class="btn gold" id="tjSave" data-t="tjSave">Save practice (+5 Noor)</button></div>
+</div></div>
+
+<div class="cele" id="cele"><div class="in">
+  <svg class="star" viewBox="0 0 100 100"><path d="M50 4l11 27 29-6-18 23 18 23-29-6-11 27-11-27-29 6 18-23L10 25l29 6z" fill="#f5c451"/></svg>
+  <h3 id="celeT">Mashallah!</h3>
+  <p id="celeP"></p>
+  <button class="btn gold" id="celeOk">Alhamdulillah</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
