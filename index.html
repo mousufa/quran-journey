@@ -34,23 +34,25 @@
   <div class="lvl"><div class="wrap"><div class="bar"><i id="lvlBar" style="width:0"></i></div><p><span id="lvlName"></span><span id="lvlNext"></span></p></div></div>
   <div class="wrap">
     <div id="planCard"></div>
-    <div id="nudge"></div>
     <h2 data-t="quests">Today's quests</h2>
     <div class="quests" id="quests"></div>
-    <h2 data-t="near">Allah is always near</h2>
-    <div class="card near" id="nearCard"></div>
-    <h2 data-t="benefit">Why we read</h2>
-    <div class="card hadith" id="hadithCard"></div>
-    <div class="row" style="margin-bottom:24px"><button class="btn ghost sm" id="nextHadith" data-t="another">Another reminder</button><button class="btn ghost sm" id="shareToday" data-t="sharecopy">Share</button></div>
+    <h2 data-t="remind">Daily reminder</h2>
+    <div class="rem" id="rem">
+      <article class="card near" id="nearCard"></article>
+      <article class="card hadith" id="hadithCard"></article>
+    </div>
+    <div class="dots" id="remDots"><button aria-label="Allah is always near" class="on"></button><button aria-label="Why we read"></button></div>
+    <div style="height:28px"></div>
   </div>
 </section>
 
 <!-- READ -->
 <section class="view" id="v-read">
   <div class="rbar"><div class="wrap">
-    <button class="btn sm" id="pickSurah">Al-Fatiha</button>
-    <div class="seg" id="trSeg"><button data-v="en">EN</button><button data-v="ml">മല</button><button data-v="both" data-t="both">Both</button><button data-v="ar">عربي</button></div>
-    <div class="seg"><button id="tjToggle" aria-label="Tajweed colours">Tajweed</button><button id="fsMinus" aria-label="Smaller text">A−</button><button id="fsPlus" aria-label="Larger text">A+</button></div>
+    <button class="surbtn" id="pickSurah">Al-Fatiha</button>
+    <span style="flex:1"></span>
+    <button class="ibtn" id="playAll" aria-label="Play this surah"></button>
+    <button class="ibtn" id="dispBtn" aria-label="Display settings"></button>
   </div></div>
   <div class="wrap">
     <div id="sessBox"></div>
@@ -167,6 +169,20 @@
   <div class="slist" id="sList"></div>
 </div></div>
 
+<div class="sheet" id="dispSheet"><div class="in">
+  <button class="shut" data-close aria-label="Close">×</button>
+  <h3 data-t="display">Display</h3>
+  <label data-t="meaning">Meaning shown with the Arabic</label>
+  <div class="seg wide" id="trSeg"><button data-v="en">English</button><button data-v="ml">മലയാളം</button><button data-v="both" data-t="both">Both</button><button data-v="ar">عربي</button></div>
+  <label data-t="tjCol">Tajweed colours</label>
+  <div class="seg wide"><button id="tjToggle" data-t="tjShow">Show colours</button></div>
+  <label data-t="tsize">Arabic text size</label>
+  <div class="seg wide"><button id="fsMinus" aria-label="Smaller text">A−</button><button id="fsPlus" aria-label="Larger text">A+</button></div>
+  <p class="ar" id="fsPreview" style="margin:14px 0 0">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+</div></div>
+
+<div class="angel" id="angel" role="status" aria-live="polite"><span class="angel-art"></span><span><b id="angelT">MashaAllah</b><span id="angelP"></span></span></div>
+
 <div class="sheet" id="reflSheet"><div class="in">
   <button class="shut" data-close aria-label="Close">×</button>
   <h3 data-t="reflQ">Reflect</h3>
@@ -200,7 +216,7 @@
 </div></div>
 
 <div class="cele" id="cele"><div class="in">
-  <svg class="star" viewBox="0 0 100 100"><path d="M50 4l11 27 29-6-18 23 18 23-29-6-11 27-11-27-29 6 18-23L10 25l29 6z" fill="#f5c451"/></svg>
+  <span class="angel-art big"></span>
   <h3 id="celeT">Mashallah!</h3>
   <p id="celeP"></p>
   <button class="btn gold" id="celeOk">Alhamdulillah</button>

@@ -9,6 +9,29 @@ const qday = () => ymd(new Date(Date.now() - 3*3600e3)); // a "Quran day" runs 3
 const addDays = (key, n) => { const [y,m,d] = key.split('-').map(Number); return ymd(new Date(y, m-1, d+n)); };
 const toMin = t => { const [h,m] = (t||'0:0').split(':').map(Number); return h*60+m; };
 const TOTAL = 6236;
+const svg = d => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  play: svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>'),
+  pause: svg('<path d="M8 5v14M16 5v14" stroke-width="3"/>'),
+  more: svg('<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>'),
+  mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+  heart: svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+  pen: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  share: svg('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'),
+  aa: svg('<path d="M3 18l5-12 5 12M4.8 14h6.4M15 18l3-7.5 3 7.5M15.9 16h4.2"/>'),
+  next: svg('<path d="M9 6l6 6-6 6"/>'),
+  down: svg('<path d="M6 9l6 6 6-6"/>'),
+  moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+  book: svg('<path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/>')
+};
+const SEAL = (done, n) => `<span class="seal">${done
+  ? '<svg viewBox="0 0 40 40"><path d="M20 2l4.2 4.6 6.1-1 1.2 6.1 5.5 2.9-2.7 5.6 2.7 5.6-5.5 2.9-1.2 6.1-6.1-1L20 38l-4.2-4.6-6.1 1-1.2-6.1L3 25.4l2.7-5.6L3 14.2l5.5-2.9 1.2-6.1 6.1 1z" fill="#f5c451"/><path d="M13.5 20.5l4.5 4.5 8.5-9" stroke="#1d1400" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  : `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#1f1630" stroke="#3a2c57" stroke-width="1.5"/></svg><b>${n}</b>`}</span>`;
+const ANGEL = {
+  en: [['MashaAllah','That was beautiful.'],['Barakallahu feek','May Allah bless your recitation.'],['MashaAllah','Every letter brings ten rewards.'],['Keep going','The angels are recording every ayah.'],['Alhamdulillah','Your heart is being nourished.']],
+  ml: [['മാഷാ അല്ലാഹ്','വളരെ മനോഹരമായി.'],['ബാറകല്ലാഹു ഫീക്','അല്ലാഹു നിങ്ങളുടെ പാരായണം അനുഗ്രഹിക്കട്ടെ.'],['മാഷാ അല്ലാഹ്','ഓരോ അക്ഷരത്തിനും പത്ത് പ്രതിഫലം.'],['തുടരുക','ഓരോ ആയത്തും രേഖപ്പെടുത്തപ്പെടുന്നു.'],['അൽഹംദുലില്ലാഹ്','നിങ്ങളുടെ ഹൃദയം പോഷിപ്പിക്കപ്പെടുന്നു.']]
+};
 
 /* ---------- content ---------- */
 const RECITERS = [
@@ -71,7 +94,7 @@ const T = {en:{streak:"day streak",noor:"Noor points",todayq:"today's quests",qu
  missed:"The {s} time has passed. It's not too late — Allah loves deeds done consistently, even if small.",nowNudge:"It's time for your {s} quest.",copied:"Copied — paste it to share",added:"Added to memorisation",
  icsOk:"Open the downloaded file and tap “Add” or “Import”. You'll be reminded every day.",notifOn:"Notifications are on. Your phone may still limit them, so keep the calendar reminders too.",notifNo:"Notifications aren't available or were blocked. Use the calendar reminders instead.",
  confirmReset:"Tap reset again to erase everything.",resetDone:"Progress reset.",ayahs:"ayahs",restored:"Backup restored",badFile:"That file isn't a Quran Journey backup",
- planT:"Today's target",planOf:"of",planLeft:"ayahs left in the Quran",planEnd:"Khatam by",planDays:"days at this pace",planNext:"Next",planGo:"Continue reading",planDone:"Today's target is done. Alhamdulillah!",khatamDone:"You completed the whole Quran! Start a new khatam?",newKhatam:"Start a new khatam",
+ remind:"Daily reminder",display:"Display",tjCol:"Tajweed colours",tjShow:"Show tajweed colours",tsize:"Arabic text size",more:"More",nearLbl:"Allah is always near",whyLbl:"Why we read",surahDone:"Surah complete!",tenMore:"{n} ayahs today",planT:"Today's target",planOf:"of",planLeft:"ayahs left in the Quran",planEnd:"Khatam by",planDays:"days at this pace",planNext:"Next",planGo:"Continue reading",planDone:"Today's target is done. Alhamdulillah!",khatamDone:"You completed the whole Quran! Start a new khatam?",newKhatam:"Start a new khatam",
  dailyNote:"At {n} ayahs a day you'll finish the whole Quran in {d} days.",audioErr:"Couldn't play the recitation. Check your internet connection.",micErr:"Microphone not available. Allow microphone access in your browser settings.",noSR:"Word check needs Chrome on Android or Safari on iPhone.",heard:"Heard",matched:"words matched",offline:"You're offline — reading works, recitation needs internet.",tjSaved:"Practice saved",score:"score"},
  ml:{streak:"ദിവസ തുടർച്ച",noor:"നൂർ പോയിന്റ്",todayq:"ഇന്നത്തെ ദൗത്യം",quests:"ഇന്നത്തെ ദൗത്യങ്ങൾ",near:"അല്ലാഹു എപ്പോഴും അടുത്തുണ്ട്",benefit:"എന്തിന് നാം ഓതുന്നു",another:"മറ്റൊരു ഓർമപ്പെടുത്തൽ",sharecopy:"പങ്കുവെക്കുക",both:"രണ്ടും",hifzT:"മനഃപാഠം",addh:"മനഃപാഠം തുടങ്ങാം",addhint:"അല്ലെങ്കിൽ വായിക്കുമ്പോൾ ഏത് ആയത്തിലും “മനഃപാഠം” അമർത്തുക.",myhifz:"എന്റെ മനഃപാഠം",journeyT:"എന്റെ ഖുർആൻ യാത്ര",last12:"കഴിഞ്ഞ 12 ആഴ്ച",heatkey:"ഇളം: 1 · വയലറ്റ്: 2+ · സ്വർണം: ദിവസ ലക്ഷ്യം നേടി",khatam:"ജുസ്അ് തിരിച്ചുള്ള ഖത്മ് പുരോഗതി",badgesT:"സമ്മാനങ്ങൾ",tjlogT:"തജ്‌വീദ് പരിശീലനം",reflT:"ചിന്തകൾ",writeRefl:"ഒരു ചിന്ത എഴുതുക",sharej:"എന്റെ യാത്ര പങ്കുവെക്കുക",prefsT:"ക്രമീകരണം",yourname:"നിങ്ങളുടെ പേര്",uilang:"ആപ്പിന്റെ ഭാഷ",meaning:"അറബിയോടൊപ്പം കാണിക്കേണ്ട അർഥം",dailyT:"ദിവസ ലക്ഷ്യം (ആയത്തുകൾ)",reciter:"ഖാരിഅ്",speed:"പാരായണ വേഗത",remT:"ദിവസേനയുള്ള ഓർമപ്പെടുത്തൽ",remHow:"കലണ്ടർ ഓർമപ്പെടുത്തലുകളാണ് ഏറ്റവും വിശ്വസനീയം: ആപ്പ് അടച്ചിരുന്നാലും എല്ലാ ദിവസവും നിങ്ങളുടെ സമയത്ത് ഓർമിപ്പിക്കും.",tm:"പ്രഭാതം (ഫജ്റിന് ശേഷം)",te:"മഗ്‌രിബിന് ശേഷം",tn:"ഉറങ്ങും മുമ്പ്",addcal:"കലണ്ടറിൽ ഓർമപ്പെടുത്തൽ ചേർക്കുക",notif:"നോട്ടിഫിക്കേഷൻ ഓണാക്കുക",installT:"ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യുക",installNow:"ഇപ്പോൾ ഇൻസ്റ്റാൾ ചെയ്യുക",srcT:"വിശ്വസനീയ ഉറവിടങ്ങൾ",dataT:"നിങ്ങളുടെ വിവരങ്ങൾ",dataNote:"നിങ്ങളുടെ പുരോഗതി ഈ ഫോണിൽ സൂക്ഷിക്കുന്നു. ഇടയ്ക്ക് ബാക്കപ്പ് എടുക്കുക; പുതിയ ഫോണിൽ അത് പുനഃസ്ഥാപിക്കാം.",backup:"ബാക്കപ്പ് ഡൗൺലോഡ്",restore:"ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക",reset:"എല്ലാ പുരോഗതിയും മായ്ക്കുക",tToday:"ഇന്ന്",tRead:"ഓതുക",tHifz:"മനഃപാഠം",tJourney:"യാത്ര",tPrefs:"ക്രമീകരണം",chooseS:"സൂറത്ത് തിരഞ്ഞെടുക്കുക",reflQ:"ചിന്തിക്കുക",yourrefl:"നിങ്ങളുടെ ചിന്ത",save:"സൂക്ഷിക്കുക (+5 നൂർ)",later:"പിന്നീട്",
  st1:"1 · ഖാരിഇനെ കേൾക്കുക",listen:"കേൾക്കുക",slow:"സാവധാനം കേൾക്കുക",loop3:"3 തവണ ആവർത്തിക്കുക",st2:"2 · നിങ്ങളുടെ ഓത്ത് റെക്കോർഡ് ചെയ്യുക",record:"റെക്കോർഡ്",stopRec:"നിർത്തുക",mine:"എന്റേത് കേൾക്കുക",compare:"ഖാരിഅ്, പിന്നെ ഞാൻ",st3:"3 · വാക്ക് പരിശോധന",wcHow:"ഉറക്കെ ഓതുക; ഓരോ വാക്കും ആപ്പ് ശ്രദ്ധിക്കും. ഇത് വാക്കുകൾ മാത്രമാണ് പരിശോധിക്കുന്നത്, തജ്‌വീദ് നിയമങ്ങളല്ല.",checkWords:"എന്റെ വാക്കുകൾ പരിശോധിക്കുക",listening:"ശ്രദ്ധിക്കുന്നു… ഇപ്പോൾ ഓതുക",st4:"4 · തജ്‌വീദ് പരിശോധിക്കുക",ckHow:"നിങ്ങളുടെ റെക്കോർഡിംഗ് ഖാരിഇന്റേതുമായി താരതമ്യം ചെയ്ത്, ശരിയായി പാലിച്ച നിയമങ്ങൾ ടിക്ക് ചെയ്യുക.",tjSave:"പരിശീലനം സൂക്ഷിക്കുക (+5 നൂർ)",tajweed:"തജ്‌വീദ്",
@@ -83,7 +106,7 @@ const T = {en:{streak:"day streak",noor:"Noor points",todayq:"today's quests",qu
  missed:"{s} സമയം കഴിഞ്ഞു. വൈകിയിട്ടില്ല — കുറവാണെങ്കിലും സ്ഥിരമായ കർമങ്ങളാണ് അല്ലാഹുവിന് പ്രിയം.",nowNudge:"{s} ദൗത്യത്തിന്റെ സമയമായി.",copied:"പകർത്തി — പങ്കുവെക്കാൻ പേസ്റ്റ് ചെയ്യുക",added:"മനഃപാഠ പട്ടികയിൽ ചേർത്തു",
  icsOk:"ഡൗൺലോഡ് ചെയ്ത ഫയൽ തുറന്ന് “Add” അല്ലെങ്കിൽ “Import” അമർത്തുക. എല്ലാ ദിവസവും ഓർമിപ്പിക്കും.",notifOn:"നോട്ടിഫിക്കേഷൻ ഓണായി. ഫോൺ ചിലപ്പോൾ അവ പരിമിതപ്പെടുത്തിയേക്കാം; കലണ്ടർ ഓർമപ്പെടുത്തലും നിലനിർത്തുക.",notifNo:"നോട്ടിഫിക്കേഷൻ ലഭ്യമല്ല / തടഞ്ഞിരിക്കുന്നു. കലണ്ടർ ഓർമപ്പെടുത്തൽ ഉപയോഗിക്കുക.",
  confirmReset:"എല്ലാം മായ്ക്കാൻ വീണ്ടും അമർത്തുക.",resetDone:"പുരോഗതി മായ്ച്ചു.",ayahs:"ആയത്തുകൾ",restored:"ബാക്കപ്പ് പുനഃസ്ഥാപിച്ചു",badFile:"ഇത് ഖുർആൻ ജേർണി ബാക്കപ്പ് ഫയലല്ല",
- planT:"ഇന്നത്തെ ലക്ഷ്യം",planOf:"/",planLeft:"ആയത്തുകൾ ബാക്കി",planEnd:"ഖത്മ് പൂർത്തിയാകുന്നത്",planDays:"ദിവസം ഈ വേഗതയിൽ",planNext:"അടുത്തത്",planGo:"വായന തുടരുക",planDone:"ഇന്നത്തെ ലക്ഷ്യം പൂർത്തിയായി. അൽഹംദുലില്ലാഹ്!",khatamDone:"നിങ്ങൾ ഖുർആൻ മുഴുവൻ പൂർത്തിയാക്കി! പുതിയ ഖത്മ് തുടങ്ങട്ടെ?",newKhatam:"പുതിയ ഖത്മ് തുടങ്ങുക",
+ remind:"ഇന്നത്തെ ഓർമപ്പെടുത്തൽ",display:"പ്രദർശനം",tjCol:"തജ്‌വീദ് നിറങ്ങൾ",tjShow:"തജ്‌വീദ് നിറങ്ങൾ കാണിക്കുക",tsize:"അറബി അക്ഷര വലുപ്പം",more:"കൂടുതൽ",nearLbl:"അല്ലാഹു എപ്പോഴും അടുത്തുണ്ട്",whyLbl:"എന്തിന് നാം ഓതുന്നു",surahDone:"സൂറത്ത് പൂർത്തിയായി!",tenMore:"ഇന്ന് {n} ആയത്തുകൾ",planT:"ഇന്നത്തെ ലക്ഷ്യം",planOf:"/",planLeft:"ആയത്തുകൾ ബാക്കി",planEnd:"ഖത്മ് പൂർത്തിയാകുന്നത്",planDays:"ദിവസം ഈ വേഗതയിൽ",planNext:"അടുത്തത്",planGo:"വായന തുടരുക",planDone:"ഇന്നത്തെ ലക്ഷ്യം പൂർത്തിയായി. അൽഹംദുലില്ലാഹ്!",khatamDone:"നിങ്ങൾ ഖുർആൻ മുഴുവൻ പൂർത്തിയാക്കി! പുതിയ ഖത്മ് തുടങ്ങട്ടെ?",newKhatam:"പുതിയ ഖത്മ് തുടങ്ങുക",
  dailyNote:"ദിവസം {n} ആയത്ത് വീതം ഓതിയാൽ {d} ദിവസം കൊണ്ട് ഖുർആൻ മുഴുവൻ പൂർത്തിയാകും.",audioErr:"പാരായണം പ്ലേ ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.",micErr:"മൈക്ക് ലഭ്യമല്ല. ബ്രൗസർ ക്രമീകരണത്തിൽ മൈക്ക് അനുവദിക്കുക.",noSR:"വാക്ക് പരിശോധനയ്ക്ക് ആൻഡ്രോയിഡിൽ Chrome അല്ലെങ്കിൽ ഐഫോണിൽ Safari വേണം.",heard:"കേട്ടത്",matched:"വാക്കുകൾ ശരി",offline:"ഓഫ്‌ലൈനാണ് — വായിക്കാം, പാരായണം കേൾക്കാൻ ഇന്റർനെറ്റ് വേണം.",tjSaved:"പരിശീലനം സൂക്ഷിച്ചു",score:"സ്കോർ"}};
 
 const BADGES = [
@@ -199,12 +222,16 @@ function recite(s, a, el) {
   S.letters += letterCount(loaded.ar[s-1][a-1]);
   if (!getBit(i)) { setBit(i); storeBits(); }
   const np = nextPos(s, a); if (np) S.pos = np;
-  if (el) el.classList.add('read');
+  if (el) { el.classList.add('read'); const sl = el.querySelector('.seal'); if (sl) sl.outerHTML = SEAL(true, a); }
   const msgs = [];
   if (!d[k] && d.c[k] >= sessGoal()) { d[k] = 1; let pts = 10 + (period() === k ? 5 : 0); S.noor += pts; msgs.push([t('celeSess'), `+${pts} Noor` + (period() === k ? (ML() ? ' · കൃത്യസമയ ബോണസ്' : ' · on-time bonus') : '')]); }
   if (!d.t && d.a >= S.daily) { d.t = 1; S.noor += 30; msgs.push([t('celePerf'), `+30 Noor · ${d.a} ${t('ayahs')}`]); }
   checkBadges(); save(); renderSessBar();
-  if (msgs.length) { const last = msgs[msgs.length-1]; celebrate(last[0], msgs.map(m => m[1]).join(' · ') + ` · ${streak()} ${t('days')} ${t('streak')}`, () => openRefl()); }
+  if (!msgs.length) {
+    if (a === META[s-1].c && META[s-1].c >= 3) angel(t('surahDone'), META[s-1].en);
+    else if (d.a % 10 === 0) { const [h, p] = pickAngel(); angel(h, t('tenMore').replace('{n}', d.a) + ' · ' + p); }
+  }
+  if (msgs.length) { const last = msgs[msgs.length-1]; celebrate((ML() ? 'മാഷാ അല്ലാഹ് · ' : 'MashaAllah · ') + last[0], msgs.map(m => m[1]).join(' · ') + ` · ${streak()} ${t('days')} ${t('streak')}`, () => openRefl()); }
 }
 
 /* ---------- Today ---------- */
@@ -246,18 +273,18 @@ function renderToday() {
     const extra = k === 'n' && !dn ? `<div class="qb"><button class="chip" data-go="67:1" data-s="n">${t('mulk')}</button><button class="chip" data-go="2:255" data-s="n">${t('kursi')}</button><button class="chip" data-go="2:285" data-s="n">${t('baqend')}</button></div>` : '';
     return `<div class="quest${dn?' done':''}${isNow?' now':''}"><div class="ic">${icons[k]}</div><div><h3>${t('q'+k)} <span class="mute small">· ${esc(S.times[k])}${isNow?' · '+t('now'):''}</span></h3><p>${dn ? t('done')+' ✓' : `${t('q'+k+'D')} · ${Math.min(c,g)}/${g} ${t('ayahs')}`}</p>${extra}</div>
     <div>${dn ? '<span class="tick"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>' : `<button class="btn${isNow?' gold':''} sm" data-go="pos" data-s="${k}">${c ? t('cont') : t('start')}</button>`}</div></div>`; }).join('');
-  let nh = '';
-  if (p !== 'a' && !(d && d[p])) nh = t('nowNudge').replace('{s}', t('q'+p));
-  else { const nowM = new Date().getHours()*60 + new Date().getMinutes(); if (nowM >= 720 && !(d && d.m) && p === 'a') nh = t('missed').replace('{s}', t('qm')); }
-  $('#nudge').innerHTML = nh ? `<div class="banner">${esc(nh)}</div>` : '';
   renderNear(); renderHadith();
 }
 let hIdx = Math.floor(Date.now()/864e5) % HADITH.length;
-function renderHadith() { const h = HADITH[hIdx]; $('#hadithCard').innerHTML = `<p class="${ML()?'mlt':''}">${esc(ML()?h.ml:h.en)}</p>${ML()?`<p class="small mute" style="margin-top:8px">${esc(h.en)}</p>`:''}<div class="ref">${esc(h.ref)}</div>`; }
+function renderHadith() { const h = HADITH[hIdx];
+  $('#hadithCard').innerHTML = `<div class="lbl">${IC.book}${t('whyLbl')}</div><p class="${ML()?'mlt':''}">${esc(ML()?h.ml:h.en)}</p>${ML()?`<p class="small mute" style="margin:0">${esc(h.en)}</p>`:''}
+  <div class="foot"><span class="ref" style="margin:0">${esc(h.ref)}</span><span class="row"><button class="ibtn ghost" id="nextHadith" aria-label="${t('another')}">${IC.next}</button><button class="ibtn ghost" data-share="h" aria-label="${t('share')}">${IC.share}</button></span></div>`; }
 async function renderNear() {
   const [s, a] = NEAR[Math.floor(Date.now()/864e5) % NEAR.length];
   try { await ensureMeta(); const ar = await getJSON('ar'), tr = await getJSON(ML() ? 'ml' : 'en');
-    $('#nearCard').innerHTML = `<div class="ar">${esc(ar[s-1][a-1])}</div><div class="tl ${ML()?'mlt':''}">${esc(tr[s-1][a-1])}</div><div class="ref">Quran ${s}:${a} · ${esc(META[s-1].en)}</div>`;
+    $('#nearCard').innerHTML = `<div class="lbl">${IC.moon}${t('nearLbl')}</div><div class="ar">${esc(ar[s-1][a-1])}</div><div class="tl ${ML()?'mlt':''}">${esc(tr[s-1][a-1])}</div>
+    <div class="foot"><span class="ref" style="margin:0">Quran ${s}:${a} · ${esc(META[s-1].en)}</span><button class="ibtn ghost" data-share="n" aria-label="${t('share')}" style="color:#fff">${IC.share}</button></div>`;
+    $('#nearCard').dataset.txt = `${ar[s-1][a-1]}\n\n${tr[s-1][a-1]}\n— Quran ${s}:${a}`;
   } catch(e) { $('#nearCard').innerHTML = '<p>“And when My servants ask you concerning Me — indeed I am near.” (Quran 2:186)</p>'; }
 }
 function drawGarden(st, tgt, act, p) {
@@ -289,7 +316,7 @@ function playAyah(s, a, opts = {}) {
   cont = !!opts.cont; loops = opts.loops || 0; afterPlay = opts.after || null;
   playing = {s, a}; audio.src = audioURL(s, a); audio.playbackRate = opts.rate || +S.speed || 1;
   audio.play().catch(() => toast(navigator.onLine ? t('audioErr') : t('offline')));
-  $('#player').classList.add('on'); $('#plTitle').textContent = `${META[s-1].en} ${s}:${a} · ${reciter().n.split(' (')[0]}`; $('#plPlay').textContent = '❚❚';
+  $('#player').classList.add('on'); $('#plTitle').textContent = `${META[s-1].en} ${s}:${a} · ${reciter().n.split(' (')[0]}`; $('#plPlay').innerHTML = IC.pause;
   markPlaying();
 }
 function stopAudio() { audio.pause(); playing = null; cont = false; afterPlay = null; $('#player').classList.remove('on'); markPlaying(); }
@@ -300,10 +327,11 @@ audio.addEventListener('ended', () => {
   stopAudio();
 });
 audio.addEventListener('error', () => { if (playing) toast(navigator.onLine ? t('audioErr') : t('offline')); });
-audio.addEventListener('pause', () => $('#plPlay').textContent = '▶');
-audio.addEventListener('play', () => $('#plPlay').textContent = '❚❚');
+audio.addEventListener('pause', () => { $('#plPlay').innerHTML = IC.play; $('#playAll').innerHTML = IC.play; $('#playAll').classList.remove('on'); });
+audio.addEventListener('play', () => { $('#plPlay').innerHTML = IC.pause; $('#playAll').innerHTML = IC.pause; $('#playAll').classList.add('on'); });
 $('#plPlay').onclick = () => { if (audio.paused) audio.play().catch(()=>{}); else audio.pause(); };
 $('#plStop').onclick = stopAudio;
+$('#plNext').innerHTML = IC.next; $('#plStop').innerHTML = svg('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>'); $('#plPlay').innerHTML = IC.pause;
 $('#plNext').onclick = () => { if (!playing) return; const np = nextPos(playing.s, playing.a); if (np) playAyah(np.s, np.a, {cont}); };
 
 /* ---------- Reader ---------- */
@@ -311,19 +339,21 @@ let curS = S.pos.s;
 async function renderReader(s = curS, scrollA) {
   curS = s; const box = $('#reader');
   try { await ensureText(); } catch(e) { box.innerHTML = '<p class="banner">Could not load the Quran text. Check your connection and reopen.</p>'; return; }
-  const m = META[s-1]; $('#pickSurah').textContent = `${s}. ${m.en}`;
+  const m = META[s-1]; $('#pickSurah').innerHTML = `${s}. ${esc(m.en)} ${IC.down}`;
   $('#trSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tr));
-  $('#tjToggle').classList.toggle('on', S.tj);
+  syncDisp();
   document.documentElement.style.setProperty('--afs', S.fs + 'px');
   const d = day(), EN = loaded.en, MLT = loaded.ml;
   const rows = loaded.ar[s-1].map((_, ix) => { const a = ix+1, i = gidx(s, a), rd = getBit(i), today = d.seen[i];
     let tl = '';
     if ((S.tr === 'en' || S.tr === 'both') && EN) tl += `<p class="tl">${esc(EN[s-1][ix])}${S.tr === 'both' ? '<small>Saheeh International</small>' : ''}</p>`;
     if ((S.tr === 'ml' || S.tr === 'both') && MLT) tl += `<p class="tl mlt">${esc(MLT[s-1][ix])}${S.tr === 'both' ? '<small>ചെറിയമുണ്ടം അബ്ദുൽ ഹമീദ്, പറപ്പൂർ</small>' : ''}</p>`;
-    return `<article class="ayah${rd?' read':''}" id="a${a}" data-a="${a}"><div class="ar"><span class="num" style="float:left">${a}</span>${arHTML(s, a)}</div>${tl}
-    <div class="acts"><button class="rd" data-act="r">${today ? '✓ '+t('recited') : t('recite')}</button><button class="ab pl" data-act="p" aria-label="${t('playFrom')} ${a}">▶ ${t('play')}</button><button class="ab" data-act="t">${t('tajweed')}</button><button class="ab" data-act="h">${S.hifz[s+':'+a] ? '♥ ' : ''}${t('memo')}</button><button class="ab" data-act="f">${t('refl')}</button><button class="ab" data-act="c">${t('share')}</button></div></article>`; }).join('');
+    return `<article class="ayah${rd?' read':''}" id="a${a}" data-a="${a}"><div class="head">${SEAL(rd, a)}<span class="small mute">${s}:${a}</span></div><div class="ar">${arHTML(s, a)}</div>${tl}
+    <div class="acts"><button class="rd" data-act="r">${today ? IC.check + t('recited') : IC.check + t('recite')}</button>
+    <span class="grp"><button class="ibtn" data-act="p" aria-label="${t('playFrom')} ${a}">${IC.play}</button><button class="ibtn" data-act="m" aria-label="${t('more')}" aria-expanded="false">${IC.more}</button></span></div>
+    <div class="more"><button data-act="t">${IC.mic}${t('tajweed')}</button><button data-act="h">${IC.heart}${S.hifz[s+':'+a] ? '✓ ' : ''}${t('memo')}</button><button data-act="f">${IC.pen}${t('refl')}</button><button data-act="c">${IC.share}${t('share')}</button></div></article>`; }).join('');
   box.innerHTML = `<div class="shead"><div class="ar">${esc(m.ar)}</div><h2>${esc(m.en)}</h2><p class="mute small" style="margin:4px 0 0">${esc(m.tr)} · ${m.c} ${t('ayahs')} · ${m.type === 'Meccan' ? 'Makki' : 'Madani'}</p>
-    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" data-play-all>▶ ${t('playFrom')} 1</button></div></div>
+</div>
     ${s !== 1 && s !== 9 ? '<div class="ar bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''}${rows}
     <div class="pager"><button class="btn ghost sm" data-nav="${s-1}" ${s === 1 ? 'disabled' : ''}>← ${t('prev')}</button><button class="btn sm" data-nav="${s+1}" ${s === 114 ? 'disabled' : ''}>${t('next')} →</button></div>`;
   renderSessBar(); markPlaying();
@@ -335,14 +365,14 @@ function renderSessBar() {
   b.innerHTML = `<div class="sess"><b>${k ? t('q'+k) + ' · ' + (d[k] ? '✓' : Math.min(d.c[k]||0, g) + '/' + g) : t('planT')}</b><div class="bar"><i style="width:${Math.min(100, got/S.daily*100)}%"></i></div><span>${Math.min(got, S.daily)}/${S.daily}</span></div>`;
 }
 $('#reader').addEventListener('click', e => {
-  if (e.target.closest('[data-play-all]')) { playAyah(curS, 1, {cont:true}); return; }
   const nb = e.target.closest('[data-nav]'); if (nb) { renderReader(+nb.dataset.nav); return; }
   const btn = e.target.closest('[data-act]'); if (!btn) return;
   const art = btn.closest('.ayah'), a = +art.dataset.a, s = curS, act = btn.dataset.act;
-  if (act === 'r') { recite(s, a, art); btn.textContent = '✓ ' + t('recited'); }
+  if (act === 'r') { recite(s, a, art); btn.innerHTML = IC.check + t('recited'); }
+  if (act === 'm') { const o = art.classList.toggle('open'); btn.setAttribute('aria-expanded', o); }
   if (act === 'p') { if (playing && playing.s === s && playing.a === a && !audio.paused) audio.pause(); else playAyah(s, a, {cont:true}); }
   if (act === 't') openTajweed(s, a);
-  if (act === 'h') { addHifz(s, a); btn.textContent = '♥ ' + t('memo'); }
+  if (act === 'h') { addHifz(s, a); btn.innerHTML = IC.heart + '✓ ' + t('memo'); }
   if (act === 'f') openRefl(s, a);
   if (act === 'c') shareText(ayahShareText(s, a));
 });
@@ -356,10 +386,15 @@ async function shareText(txt) {
   if (navigator.share) { try { await navigator.share({text: txt}); return; } catch(e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(txt); toast(t('copied')); } catch(e) { toast('Copy not allowed'); }
 }
-$('#trSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tr = b.dataset.v; save(); renderReader(curS); });
-$('#tjToggle').onclick = () => { S.tj = !S.tj; save(); renderReader(curS); };
-$('#fsMinus').onclick = () => { S.fs = Math.max(20, S.fs-2); save(); document.documentElement.style.setProperty('--afs', S.fs + 'px'); };
-$('#fsPlus').onclick = () => { S.fs = Math.min(52, S.fs+2); save(); document.documentElement.style.setProperty('--afs', S.fs + 'px'); };
+function syncDisp() { $('#trSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tr)); $('#tjToggle').classList.toggle('on', S.tj); $('#fsPreview').style.fontSize = S.fs + 'px'; document.documentElement.style.setProperty('--afs', S.fs + 'px'); }
+$('#playAll').innerHTML = IC.play; $('#dispBtn').innerHTML = IC.aa;
+$('#dispBtn').onclick = () => { syncDisp(); openSheet('#dispSheet'); };
+$('#playAll').onclick = () => { if (playing && playing.s === curS && !audio.paused) { audio.pause(); return; } playAyah(curS, 1, {cont:true}); };
+$('#trSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tr = b.dataset.v; save(); syncDisp(); renderReader(curS, firstVisible()); });
+$('#tjToggle').onclick = () => { S.tj = !S.tj; save(); syncDisp(); renderReader(curS, firstVisible()); };
+$('#fsMinus').onclick = () => { S.fs = Math.max(20, S.fs-2); save(); syncDisp(); };
+$('#fsPlus').onclick = () => { S.fs = Math.min(52, S.fs+2); save(); syncDisp(); };
+function firstVisible() { const el = [...document.querySelectorAll('#reader .ayah')].find(x => x.getBoundingClientRect().bottom > 80); return el ? +el.dataset.a : 1; }
 $('#pickSurah').onclick = async () => { await ensureMeta(); renderSList(''); openSheet('#surahSheet'); };
 $('#sSearch').addEventListener('input', e => renderSList(e.target.value));
 function renderSList(q) { q = q.trim().toLowerCase();
@@ -446,7 +481,7 @@ $('#tjSave').onclick = () => {
   const cbs = [...document.querySelectorAll('#tjChecks input')], ok = cbs.filter(c => c.checked).length;
   S.tjlog.unshift({t: Date.now(), day: qday(), ref: tjCur.s + ':' + tjCur.a, ok, of: cbs.length});
   S.tjlog = S.tjlog.slice(0, 500); S.noor += 5; checkBadges(); save();
-  closeSheets(); toast(`${t('tjSaved')} · ${ok}/${cbs.length} · +5 Noor`);
+  closeSheets(); const [ah] = pickAngel(); angel(ah, `${t('tjSaved')} · ${ok}/${cbs.length} · +5 Noor`);
 };
 
 /* ---------- Memorise ---------- */
@@ -478,7 +513,7 @@ function renderPractice(tr) {
   $('#hReveal').onclick = () => $('#mask').querySelectorAll('.h').forEach(b => b.classList.remove('h'));
   $('#hAgain').onclick = () => { h.b = Math.max(0, h.b-1); h.due = qday(); hq.push(hq.shift()); S.noor += 1; save(); renderPractice(tr); };
   $('#hGood').onclick = () => { const was = h.b; h.b = Math.min(6, h.b+1); h.due = addDays(qday(), BOXDAYS[h.b]); S.noor += 3;
-    if (was < 4 && h.b >= 4) { S.noor += 15; toast(ML() ? 'മനഃപാഠമായി! +15 നൂർ' : 'Memorised! +15 Noor'); } hq.shift(); checkBadges(); save(); renderHifz(); };
+    if (was < 4 && h.b >= 4) { S.noor += 15; angel(ML() ? 'മാഷാ അല്ലാഹ്' : 'MashaAllah', ML() ? 'മനഃപാഠമായി! +15 നൂർ' : 'Memorised by heart · +15 Noor'); } hq.shift(); checkBadges(); save(); renderHifz(); };
 }
 $('#hifzQuick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) addSurahHifz(QUICK[+b.dataset.q][0]); });
 $('#hifzList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { delete S.hifz[b.dataset.rm]; save(); renderHifz(); } });
@@ -522,8 +557,14 @@ async function renderJourney() {
 $('#shareJourney').onclick = () => { const rd = META ? countBits() : 0, url = location.href.split('#')[0];
   shareText(ML() ? `എന്റെ ഖുർആൻ യാത്ര\n${streak()} ദിവസ തുടർച്ച · ${S.total} ആയത്തുകൾ ഓതി · ഖത്മ് ${(rd/TOTAL*100).toFixed(1)}% · ${memCount()} ആയത്തുകൾ മനഃപാഠം\n\n“നിങ്ങളിൽ ഏറ്റവും ഉത്തമർ ഖുർആൻ പഠിക്കുകയും പഠിപ്പിക്കുകയും ചെയ്യുന്നവരാണ്.” (ബുഖാരി 5027)\nദിവസവും 30 ആയത്ത് — നമുക്ക് ഒരുമിച്ച് ഓതാം: ${url}`
     : `My Quran journey\n${streak()}-day streak · ${S.total} ayahs recited · Khatam ${(rd/TOTAL*100).toFixed(1)}% · ${memCount()} ayahs memorised\n\n“The best of you are those who learn the Qur'an and teach it.” (Bukhari 5027)\n30 ayahs a day — join me: ${url}`); };
-$('#nextHadith').onclick = () => { hIdx = (hIdx+1) % HADITH.length; renderHadith(); };
-$('#shareToday').onclick = () => { const h = HADITH[hIdx]; shareText(`${$('#nearCard').innerText}\n\n${ML() ? h.ml : h.en}\n— ${h.ref}\n\n${location.href.split('#')[0]}`); };
+$('#rem').addEventListener('click', e => {
+  if (e.target.closest('#nextHadith')) { hIdx = (hIdx+1) % HADITH.length; renderHadith(); return; }
+  const sb = e.target.closest('[data-share]'); if (!sb) return; const url = location.href.split('#')[0];
+  if (sb.dataset.share === 'n') shareText(`${$('#nearCard').dataset.txt || ''}\n\n${url}`);
+  else { const h = HADITH[hIdx]; shareText(`${ML() ? h.ml : h.en}\n— ${h.ref}\n\n${url}`); }
+});
+$('#rem').addEventListener('scroll', () => { const r = $('#rem'), i = Math.round(r.scrollLeft / Math.max(1, r.clientWidth)); document.querySelectorAll('#remDots button').forEach((b, j) => b.classList.toggle('on', j === Math.abs(i))); }, {passive:true});
+document.querySelectorAll('#remDots button').forEach((b, j) => b.onclick = () => { const r = $('#rem'); r.children[j].scrollIntoView({behavior:'smooth', block:'nearest', inline:'start'}); });
 
 /* ---------- Settings ---------- */
 $('#pRec').innerHTML = RECITERS.map(r => `<option value="${r.id}">${esc(r.n)}</option>`).join('');
@@ -577,6 +618,9 @@ $('#installBtn').onclick = async () => { if (!deferredInstall) return; deferredI
 
 /* ---------- misc UI ---------- */
 let toastT; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+let angelT = null, aIdx = Math.floor(Math.random()*5);
+const pickAngel = () => ANGEL[S.lang][(aIdx++) % ANGEL[S.lang].length];
+function angel(h, p) { $('#angelT').textContent = h; $('#angelP').textContent = p ? ' ' + p : ''; const el = $('#angel'); el.classList.add('on'); clearTimeout(angelT); angelT = setTimeout(() => el.classList.remove('on'), 3400); }
 let celeCb = null; function celebrate(h, p, cb) { $('#celeT').textContent = h; $('#celeP').textContent = p; celeCb = cb; $('#cele').classList.add('on'); $('#celeOk').focus(); }
 $('#celeOk').onclick = () => { $('#cele').classList.remove('on'); if (view === 'today') renderToday(); if (celeCb) { const c = celeCb; celeCb = null; c(); } };
 

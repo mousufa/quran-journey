@@ -1,5 +1,5 @@
 /* Quran Journey service worker: works offline (text, translations, app), recitation streams online. */
-const CACHE = 'qj-v1';
+const CACHE = 'qj-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/meta.json', 'data/ar.json', 'data/en.json', 'data/ml.json', 'data/tj.json'];
 
